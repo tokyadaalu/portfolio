@@ -284,7 +284,12 @@ footer{color:var(--mute);text-align:center;padding:30px 0 40px;font-size:14px}
 <script>
 const CONFIG = {
   github: "https://github.com/tokyadaalu",
-  repo: "https://github.com/tokyadaalu/portfolio/tree/main/projects/",
+  repos: {
+    "lead-scoring": "https://github.com/tokyadaalu/ai-lead-scoring",
+    "health-signals": "https://github.com/tokyadaalu/customer-health-signals",
+    "partner-portal": "https://github.com/tokyadaalu/partner-deal-registration",
+    "ab-test-analysis": "https://github.com/tokyadaalu/ab-test-analysis"
+  },
   cv: "Aftab_Tamboli_CV.pdf"
 };
 document.getElementById("ghLink").href = CONFIG.github;
@@ -467,7 +472,7 @@ function flowCard(p, k) { return `
     <div class="output"></div>
     <div class="proj-foot"><button class="replay">&#9654; Play again</button>${p.work
       ? `<span style="color:var(--mute);font-size:14px">Production work &middot; internal code not public</span>`
-      : `<a href="${CONFIG.repo}${p.id}" target="_blank" rel="noopener">View code on GitHub &#8594;</a>`}</div>
+      : `<a href="${CONFIG.repos[p.id]}" target="_blank" rel="noopener">View code on GitHub &#8594;</a>`}</div>
   </div>`; }
 document.getElementById("projList").innerHTML = projects.map((p, k) => p.work ? "" : flowCard(p, k)).join("");
 document.getElementById("platformFlow").innerHTML = projects.map((p, k) => p.work ? flowCard(p, k) : "").join("");
